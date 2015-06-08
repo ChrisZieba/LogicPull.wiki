@@ -2,7 +2,7 @@ The `master` variable, which is available in all stylesheets, has the following 
 
 ###Example
 
-```json
+```
 { 
   q0_3: { 
      values: { 
