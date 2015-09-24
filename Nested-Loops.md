@@ -19,7 +19,7 @@ For each iteration of the inner loop, not only do we need to increment the inner
 
 ## Stylsheet
 
-```
+```xml
 <?xml version="1.0"?>
 <fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
   <fo:layout-master-set>
