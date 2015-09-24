@@ -24,6 +24,10 @@ The outer loop needs to track how many times the inner loop ran. The reason for 
 
 For each iteration of the inner loop, not only do we need to increment the `inner_loop` variable, but also the `total_inner_count` variable. It is this total inner count that is set to the `inner_loop_tracker` on each outer iteration.
 
+## Interview
+
+Here is the [interview from this tutorial](https://www.dropbox.com/s/rcr40tfdvgt3axe/interview_12_export%20%281%29.json?dl=0).
+
 ## Stylesheet
 
 This is an example stylesheet of how you can reference the fields collected in the loops.
