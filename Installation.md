@@ -2,16 +2,13 @@
 sudo apt-get update  
 sudo apt-get upgrade  
 sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git nginx mongodb-server graphviz pdftk openjdk-7-jdk nodejs nodejs-legacy npm   
+sudo npm -g install forever   
+wget http://apache.arvixe.com/xmlgraphics/fop/source/fop-2.1-src.zip   
+sudo unzip fop-2.1-src.zip -d /opt   
+sudo chmod a+x /opt/fop-2.1/fop   
+sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf   
+sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
-
-sudo npm -g install forever
-
-wget http://apache.arvixe.com/xmlgraphics/fop/source/fop-2.1-src.zip
-sudo unzip fop-2.1-src.zip -d /opt
-sudo chmod a+x /opt/fop-2.1/fop
-
-sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf
-sudo vim /etc/nginx/sites-available/logicpull.conf
 
 ```
 #Sample config file for nginx 
