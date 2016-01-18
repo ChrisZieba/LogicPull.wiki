@@ -28,8 +28,6 @@ sudo vim /etc/nginx/sites-available/logicpull.conf
 The following configuration is provided as an example. Modify it to fit your needs. For example, port numbers, server hosts, file directories will all need to be updated.
 
 ```
-#Sample config file for nginx 
-
 upstream nodejs {
     server 127.0.0.1:3000;
 }
