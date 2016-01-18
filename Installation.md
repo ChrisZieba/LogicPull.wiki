@@ -1,6 +1,4 @@
-# Installation
-
-The following installation guide is for Ubuntu 14.04. 
+The following installation guide is for Ubuntu 14.04.
 
 ```bash
 sudo apt-get update  
