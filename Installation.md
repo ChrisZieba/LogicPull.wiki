@@ -18,7 +18,6 @@ sudo vim /etc/nginx/sites-available/logicpull.conf
 
 ```
 #Sample config file for nginx 
-#Varnish handles any SSL redirection
 
 upstream nodejs {
     server 127.0.0.1:3000;
