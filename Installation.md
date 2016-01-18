@@ -74,7 +74,7 @@ Enable the configuration by symlinking it to the `sites-enabled` directory.
 sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf  
 ```
 
-### Install LogicPull
+## Install LogicPull
 
 ```
 cd /srv/www   
