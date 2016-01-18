@@ -12,7 +12,7 @@ sudo chmod a+x /opt/fop-2.1/fop
 
 Create the nginx conf for LogicPull
 
-```bash
+```shell
 sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
 
