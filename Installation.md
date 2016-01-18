@@ -81,11 +81,13 @@ cd /srv/www
 git clone https://github.com/ChrisZieba/LogicPull.git   
 cd /srv/www/LogicPull  
 mkdir generated uploads logs generated/output generated/answers generated/tmp uploads/deliverables logs/forever public/javascripts/preload  
-sudo chmod -R 755 public/  
+sudo chmod -R 755 public/ generated/ uploads/ logs/ 
 touch logs/forever/outfile logs/forever/logfile logs/forever/errfile  
 chmod a+w logs/forever/errfile logs/forever/logfile logs/forever/outfile  
 npm install  
 ```
+
+### Seed Database
 
 The database seeding creates a user for the manager.
 
