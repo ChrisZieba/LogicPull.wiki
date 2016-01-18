@@ -8,6 +8,11 @@ sudo npm -g install forever
 wget http://apache.arvixe.com/xmlgraphics/fop/source/fop-2.1-src.zip   
 sudo unzip fop-2.1-src.zip -d /opt   
 sudo chmod a+x /opt/fop-2.1/fop    
+```
+
+Create the nginx conf for LogicPull
+
+```
 sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
 
