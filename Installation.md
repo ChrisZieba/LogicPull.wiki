@@ -76,3 +76,12 @@ sudo chmod -R 755 public/
 touch logs/forever/outfile logs/forever/logfile logs/forever/errfile  
 chmod a+w logs/forever/errfile logs/forever/logfile logs/forever/outfile  
 npm install  
+
+mongo LogicPull /srv/www/LogicPull/bin/db/init.js  
+
+### Update the config
+
+### Start the server
+
+NODE_ENV=production forever -a -l /srv/www/LogicPull/logs/forever/logfile -o /srv/www/LogicPull/logs/forever/outfile -e /srv/www/LogicPull/logs/forever/errfile start /srv/www/LogicPull/LogicPull.js  
+
