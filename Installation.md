@@ -7,7 +7,7 @@ sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git n
 sudo npm -g install forever   
 ```
 
-# Install Apache FOP
+## Install Apache FOP
 
 More information on how to install Apache FOP can be found here: https://xmlgraphics.apache.org/fop/
 
