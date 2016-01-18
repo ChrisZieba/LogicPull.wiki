@@ -68,10 +68,11 @@ server {
 }
 ```
 
-Enable the configuration by symlinking it to the `sites-enabled` directory.
+Enable the configuration by symlinking it to the `sites-enabled` directory, and restart nginx.
 
 ```
-sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf  
+sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf   
+sudo service nginx restart
 ```
 
 ## Install LogicPull
