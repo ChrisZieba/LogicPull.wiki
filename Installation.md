@@ -1,7 +1,7 @@
 Installation steps for Ubuntu 14.04
 
-```sh
-sudo apt-get update  
+```shell
+$ sudo apt-get update  
 sudo apt-get upgrade  
 sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git nginx mongodb-server graphviz pdftk openjdk-7-jdk nodejs nodejs-legacy npm   
 sudo npm -g install forever   
