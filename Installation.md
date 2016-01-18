@@ -1,20 +1,31 @@
-Installation steps for Ubuntu 14.04
+# Installation
+
+The following installation guide is for Ubuntu 14.04. 
 
 ```bash
 sudo apt-get update  
 sudo apt-get upgrade  
-sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git nginx mongodb-server graphviz pdftk openjdk-7-jdk nodejs nodejs-legacy npm   
+sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git nginx mongodb-server graphviz pdftk default-jre nodejs nodejs-legacy npm   
 sudo npm -g install forever   
-wget http://apache.arvixe.com/xmlgraphics/fop/source/fop-2.1-src.zip   
-sudo unzip fop-2.1-src.zip -d /opt   
+```
+
+# Install Apache FOP
+
+More information on how to install Apache FOP can be found here: https://xmlgraphics.apache.org/fop/
+
+```
+wget http://apache.arvixe.com/xmlgraphics/fop/binaries/fop-2.1-bin.zip   
+sudo unzip fop-2.1-bin.zip -d /opt   
 sudo chmod a+x /opt/fop-2.1/fop    
 ```
 
-Create the nginx conf for LogicPull
+## Configure NGINX
 
 ```shell
 sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
+
+The following configuration is provided as an example. Modify it to fit your needs. For example, port numbers, server hosts, file directories will all need to be updated.
 
 ```
 #Sample config file for nginx 
@@ -34,7 +45,7 @@ server {
     gzip on;
     gzip_min_length 1000;
     gzip_vary on;
-    gzip_comp_level 6;
+    gzip_comp_level 4;
     gzip_proxied any;
     gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript text/x-javascript application/javascript;
 
@@ -50,15 +61,16 @@ server {
           proxy_set_header Connection "upgrade";
     }
 
-    location /srv/www/LogicPull/public {
+    location /public {
         alias /srv/www/LogicPull/public;
         expires max;
         access_log off;
         log_not_found off;
     }
 }
-
 ```
+
+Enable the configuration by symlinking it to the `sites-enabled` directory.
 
 ```
 sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf  
@@ -66,6 +78,7 @@ sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/l
 
 ### Install LogicPull
 
+```
 cd /srv/www   
 git clone https://github.com/ChrisZieba/LogicPull.git   
 cd /srv/www/LogicPull  
@@ -74,12 +87,22 @@ sudo chmod -R 755 public/
 touch logs/forever/outfile logs/forever/logfile logs/forever/errfile  
 chmod a+w logs/forever/errfile logs/forever/logfile logs/forever/outfile  
 npm install  
+```
 
+The database seeding creates a user for the manager.
+
+```
 mongo LogicPull /srv/www/LogicPull/bin/db/init.js  
+```
 
 ### Update the config
 
+You need to update the `config.js` file.
+
 ### Start the server
 
-NODE_ENV=production forever -a -l /srv/www/LogicPull/logs/forever/logfile -o /srv/www/LogicPull/logs/forever/outfile -e /srv/www/LogicPull/logs/forever/errfile start /srv/www/LogicPull/LogicPull.js  
+The forever script runs the application as if it were a daemon.
 
+```
+NODE_ENV=production forever -a -l /srv/www/LogicPull/logs/forever/logfile -o /srv/www/LogicPull/logs/forever/outfile -e /srv/www/LogicPull/logs/forever/errfile start /srv/www/LogicPull/LogicPull.js  
+```
