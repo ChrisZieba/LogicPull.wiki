@@ -19,6 +19,8 @@ sudo chmod a+x /opt/fop-2.1/fop
 
 ## Configure NGINX
 
+Create the needed configuration file.
+
 ```shell
 sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
