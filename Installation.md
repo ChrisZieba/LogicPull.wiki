@@ -7,8 +7,7 @@ sudo apt-get install make unzip libkrb5-dev build-essential libssl-dev g++ git n
 sudo npm -g install forever   
 wget http://apache.arvixe.com/xmlgraphics/fop/source/fop-2.1-src.zip   
 sudo unzip fop-2.1-src.zip -d /opt   
-sudo chmod a+x /opt/fop-2.1/fop   
-sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf   
+sudo chmod a+x /opt/fop-2.1/fop    
 sudo vim /etc/nginx/sites-available/logicpull.conf   
 ```
 
@@ -56,4 +55,8 @@ server {
     }
 }
 
+```
+
+```
+sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/logicpull.conf  
 ```
