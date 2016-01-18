@@ -32,11 +32,10 @@ server {
     error_log /srv/www/LogicPull/logs/error.log info;
 
     gzip on;
-        gzip_min_length 1000;
+    gzip_min_length 1000;
     gzip_vary on;
     gzip_comp_level 6;
     gzip_proxied any;
-    gzip_disable "msie6";
     gzip_types text/plain text/css application/json application/x-javascript text/xml application/xml application/xml+rss text/javascript text/x-javascript application/javascript;
 
 
