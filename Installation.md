@@ -17,6 +17,32 @@ sudo unzip fop-2.1-bin.zip -d /opt
 sudo chmod a+x /opt/fop-2.1/fop    
 ```
 
+
+
+## Install LogicPull
+
+```
+cd /srv/www   
+git clone https://github.com/ChrisZieba/LogicPull.git   
+cd /srv/www/LogicPull  
+mkdir generated uploads logs generated/output generated/answers generated/tmp uploads/deliverables logs/forever public/javascripts/preload  
+sudo chmod 777 -R public/ generated/ uploads/ logs/ 
+touch logs/forever/outfile logs/forever/logfile logs/forever/errfile  
+npm install  
+```
+
+### Seed Database
+
+The database seeding creates a user for the manager.
+
+```
+mongo LogicPull /srv/www/LogicPull/bin/db/init.js  
+```
+
+### Update the config
+
+You need to update the `config.js` file.
+
 ## Configure NGINX
 
 Create the needed configuration file.
@@ -75,31 +101,7 @@ sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/l
 sudo service nginx restart
 ```
 
-## Install LogicPull
-
-```
-cd /srv/www   
-git clone https://github.com/ChrisZieba/LogicPull.git   
-cd /srv/www/LogicPull  
-mkdir generated uploads logs generated/output generated/answers generated/tmp uploads/deliverables logs/forever public/javascripts/preload  
-sudo chmod 777 -R public/ generated/ uploads/ logs/ 
-touch logs/forever/outfile logs/forever/logfile logs/forever/errfile  
-npm install  
-```
-
-### Seed Database
-
-The database seeding creates a user for the manager.
-
-```
-mongo LogicPull /srv/www/LogicPull/bin/db/init.js  
-```
-
-### Update the config
-
-You need to update the `config.js` file.
-
-### Start the server
+### Start LogicPull
 
 The forever script runs the application as if it were a daemon.
 
