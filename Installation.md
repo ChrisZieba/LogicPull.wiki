@@ -17,8 +17,6 @@ sudo unzip fop-2.1-bin.zip -d /opt
 sudo chmod a+x /opt/fop-2.1/fop    
 ```
 
-
-
 ## Install LogicPull
 
 ```
@@ -101,7 +99,7 @@ sudo ln -sf /etc/nginx/sites-available/logicpull.conf /etc/nginx/sites-enabled/l
 sudo service nginx restart
 ```
 
-### Start LogicPull
+## Start LogicPull
 
 The forever script runs the application as if it were a daemon.
 
